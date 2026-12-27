@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordLens · AI 产品设计案例</title>
+<link rel="icon" href="wordlens.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="chapters.css">
+<header><div class="wrap row"><a href="#" class="logo"><img src="wordlens.svg" width="35" alt="">WordLens</a>
+<nav><a href="#overview">项目概览</a><a href="#needs">需求洞察</a><a href="#market">竞品分析</a><a href="#design">产品设计</a><a href="#ai">AI能力</a><a href="#iteration">评测与迭代</a><a href="#review">产品复盘</a></nav>
+<a href="https://github.com/X-Gargantuan/WordLens" target="_blank" rel="noopener">GitHub ↗</a></div></header>
+<main class="wrap">
+<section class="hero grid" id="overview">
+<div><small class="chapter-title">01　/　项目概览</small>
+<h1>WordLens</h1><h2>在与 AI 对话时，划词学英语。</h2>
+<p>读到陌生表达，划一下就能看懂它在这句话里的意思。<br>想留到以后复习，一键收进生词本。</p>
+<div class="actions"><a class="btn" href="https://wordlens-demo.vercel.app/" target="_blank" rel="noopener">在线体验　↗</a></div></div>
+<a class="cover" href="home.png?v=learning111" target="_blank"><img src="home.png?v=learning111" alt="WordLens 生词管理界面"><img src="popup.png?v=learning111" alt="划词浮窗"></a>
+</section>
+<div class="stats">
+<div><em>4 → 1</em>查词操作步骤</div><div><em>68% → 92%</em>语义通过率</div><div><em>1.67 s</em>平均端到端耗时</div><div><em>2.71 s</em>P95 端到端耗时</div>
+</div>
+<section class="block grid" id="needs">
+<div><small class="chapter-title">02　/　需求洞察</small><h2>遇到看不懂的表达，怎么继续聊？</h2>
+<p>用英语与 AI 交流时，一个生词、一个陌生短语或一句难懂的回复，都可能让对话停下来。切换应用查词容易打断思路，直接问 AI 又会破坏对话环境。</p>
+<h3>设计目标</h3><p>让学习者在对话中直接划选单词、短语或整句，看懂后就能继续对话，沉浸式学习。</p></div>
+<div class="journey"><small>对话还原　·　英语练习场景</small>
+<div class="chat">Should I open the bookshop this week?</div>
+<blockquote>You could <mark>put off</mark> the opening until the repairs are done.</blockquote>
+<div class="track"><b>原流程</b>复制 → 切换应用 → 粘贴 → 查询</div>
+<div class="track"><b>新流程</b>划选 → 原地看到 “to delay”</div></div>
+</section>
+<section id="market" class="block"><small class="chapter-title">03　/　竞品分析</small>
+<h2>能划词之后，还要帮用户判断词义</h2>
+<p>选取三条典型查词路径，对比它们如何处理同一个学习任务。点击产品名可看官方说明。</p>
+<div class="matrix">
+<div><b>产品</b><b>怎么查</b><b>擅长的场景</b><b>设计取舍</b></div>
+<div><a target="_blank" href="https://cidian.youdao.com/5.0/help/deskdict5beta/features/03.html">有道词典 ↗</a><span>划词后收藏</span><span>查词、管理单词本、定期复习</span><span>完整词条留给复习，浮窗先讲本句</span></div>
+<div><a target="_blank" href="https://immersivetranslate.com/zh-Hans/docs/CHANGELOG/">沉浸式翻译 ↗</a><span>网页划词</span><span>阅读网页时翻译短语或句子</span><span>保留英文阅读，只对难点展开解释</span></div>
+<div><a target="_blank" href="https://support.deepl.com/hc/en-us/articles/360020613059-Use-DeepL-shortcuts-for-desktop-apps">DeepL ↗</a><span>选中后按快捷键</span><span>从桌面应用快速获取译文</span><span>松开鼠标即查，允许限定应用范围</span></div>
+<div><b>WordLens</b><span>选中即查</span><span>边与 AI 聊天，边学陌生表达</span><span>原句消歧 → 英英解释 → 按需看中文</span></div>
+</div></section>
+<section class="block grid" id="design">
+<div><small class="chapter-title">04　/　产品设计</small><h2>查词时要快，复习时要全</h2>
+<div class="tabs" id="views"><button aria-pressed="true">划词浮窗</button><button aria-pressed="false">生词管理</button></div>
+<div class="annotation"><h3>01　先看这句话里的意思</h3><p>选中 switch，结合后面的 off，把搭配解释为「关掉」。其他常用义排在下方。</p>
+<h3>02　把中文留作备选</h3><p>默认用简单英文解释。看不懂可以继续划词，也可以切换中文简明释义。</p>
+<h3>03　遇到想记的词，随手收藏</h3><p>点右下角收藏，单独生成完整词条，留到对话结束后再复习。</p></div>
+<div class="annotation" hidden><h3>01　按学习对象分类</h3><p>单词、短语、句子分开保存，短语和句子额外提供相近表达。</p>
+<h3>02　保留稳定的词典释义</h3><p>同一个词换了语境，浮窗跟着变。生词本只更新查询次数和时间，保留首次生成的释义。</p>
+<h3>03　找出反复查过的词</h3><p>按查询次数排序，再筛选红色的未掌握词条，决定先复习什么。</p></div></div>
+<a class="screen" id="shot" href="popup.png?v=learning111" target="_blank"><img src="popup.png?v=learning111" alt="划词浮窗">Windows 客户端　·　点击放大 ↗</a></section>
+<section id="ai" class="block"><small class="chapter-title">05　/　AI 能力设计</small><h2>给模型原句，也告诉它用户选了哪里</h2>
+<div class="flow"><div><b>读取选区</b>Windows UI Automation</div><div><b>提取语境</b>当前句 + 选区位置</div><div><b>按任务生成</b>LLM · 结构化输出</div><div><b>原地展示</b>WebView2 浮窗</div></div>
+<div class="grid">
+<div><h3>选区不同，输出也不同</h3>
+<div class="route"><b>单词</b>判断本句词义，识别搭配，再补常用义</div>
+<div class="route"><b>短语</b>解释整个表达，保留习惯用法</div>
+<div class="route"><b>整句</b>默认直译整句，避免只解释其中的短语</div>
+<h3>同一个词，何时再次请求模型？</h3>
+<p>同一选区和语境命中缓存就直接复用，同时到达的相同请求合并处理。换句子或换选区，重新判断词义。</p></div>
+<article><img class="coast" src="coast.svg" alt="">
+<div class="sample"><small>互动示例　/　点选两个 bank，对比语境义</small>
+<div class="quote" lang="en">The <button aria-pressed="false">bank</button> turned me down, but a friend offered me a berth near the river <button aria-pressed="true">bank</button>.</div>
+<div class="definition" aria-live="polite"><b>bank</b> <i>/bæŋk/　n.</i> <strong id="zh">河岸</strong><div id="en">The raised ground beside a river.</div></div>
+</div></article></div></section><section id="iteration" class="block grid">
+<div><small class="chapter-title">06　/　评测与迭代</small><h2>同一句里，选的是哪个 bank？</h2>
+<p>评测中，用户选中的是 river bank 里的 bank，模型却把它解释成了「银行」。</p>
+<p>将原句发给模型前，用【】标记选中的词，用 […] 遮住同句中其他相同的词，保留 river 等语境线索，帮助模型判断这里的 bank 指「河岸」。</p>
+<details open><summary>另外三类错误怎么改？</summary>
+<p>整句被截成短语 → 先判断选区类型，整句优先翻译。<br>语境义照抄原文 → 用正反例示范如何解释词义。<br>常用释义缺失 → 语境义与词典义分字段返回。</p></details></div>
+<div class="compare"><small>选中第二个 bank　/　输入示意</small>
+<div>优化前　<span>误判为银行</span></div>
+<blockquote>The bank turned me down, but a friend offered me a berth near the river bank.</blockquote>
+<div>优化后　<b>正确识别为河岸</b></div>
+<blockquote>The […] turned me down, but a friend offered me a berth near the river <mark>【bank】</mark>.</blockquote>
+</div></section>
+<section class="block" id="review"><small class="chapter-title">07　/　产品复盘</small>
+<h2>下一步，验证多读一句值不值得</h2>
+<p>只取当前句能控制发送的文本量，却可能丢失话题。比如书店对话里的 launch，单看这句很容易译成「发布」，结合前文才知道是「开业」。</p>
+<div class="road"><div><small>P0　/　跨句语义理解</small><h3>用前文判断当前词义</h3><p>对比只读当前句和多读前一句的翻译结果，衡量语义通过率、P95 耗时和 Token 用量的变化。</p></div>
+<div><small>P1　/　可分离短语识别</small><h3>识别被代词隔开的搭配</h3><p>在 put it off 中划选 put 时，结合后面的 off 识别出 put off，优先解释为「推迟」。</p></div>
+<div><small>P2　/　回到用户</small><h3>查完词能否接着聊？</h3><p>邀请学习者做同类对话任务，比较查词后恢复对话的时间，并检查理解是否正确。</p></div></div></section></main><footer class="wrap row"><a class="logo" href="#">WordLens ↑</a><a href="https://wordlens-demo.vercel.app/">在线体验 ↗</a></footer>
+<script>
+function choose(selector,change){
+ const buttons=[...document.querySelectorAll(selector)]
+ buttons.forEach((el,index)=>el.onclick=()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b===el))
+ change(index)
+ })
+ change(selector==='#views button'?0:1)
+}
+choose('.quote button',second=>{
+ document.querySelector('#zh').textContent=second?'河岸':'银行'
+ document.querySelector('#en').textContent=second?'The raised ground beside a river.':'A business that lends money and holds savings accounts.'
+})
+choose('#views button',library=>{
+ const shot=document.querySelector('#shot')
+ const file=library?'home.png?v=learning111':'popup.png?v=learning111'
+ shot.href=file
+ shot.firstElementChild.src=file
+ shot.firstElementChild.alt=library?'生词本':'划词浮窗'
+ document.querySelectorAll('.annotation').forEach((e,i)=>e.hidden=i!==library)
+})
+
+const links=[...document.querySelectorAll('nav a')]
+function scrollNav(){
+ const active=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.38).pop()||links[0]
+ links.forEach(a=>a.classList.toggle('active',a===active))
+ if(document.querySelector('nav').scrollWidth>innerWidth)document.querySelector('nav').scrollLeft=active.offsetLeft-innerWidth/2
+}
+addEventListener('scroll',scrollNav,{passive:true})
+scrollNav()
+</script></html>
+
+
+
